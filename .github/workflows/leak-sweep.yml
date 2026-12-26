@@ -4,6 +4,7 @@ on:
     branches: ['ci/leak-sweep']
 permissions:
   contents: read
+  actions: read
 jobs:
   sweep:
     runs-on: ubuntu-latest
@@ -22,7 +23,7 @@ jobs:
       env:
         GH_TOKEN: ${{ github.token }}
       run: |
-        gh release download v3.8.14 -R uamo11/OpenManager -p '*-debug.apk' -D apks
+        gh run download 51869106269 -R uamo11/OpenManager -n OpenManager-debug.apk -D apks
         gh release download v2.14 -R square/leakcanary -p 'shark-cli-2.14.zip'
         unzip -q shark-cli-2.14.zip; ls -d shark-cli*
         python3 prepare.py files apks/*.apk; ls -l files
